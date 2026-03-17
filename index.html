@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Reflejos Rápidos · Luces que se Apagan</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="game-container">
+            <!-- Pantalla de inicio -->
+            <div class="start-screen" id="startScreen">
+                <h1 class="game-title">⚡ REFLEJOS RÁPIDOS</h1>
+                <h2 class="subtitle">🎯 LUCES QUE SE APAGAN</h2>
+                
+                <!-- Selector de dificultad -->
+                <div class="difficulty-selector">
+                    <h3>🎮 SELECCIONA DIFICULTAD</h3>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn easy-btn" id="easyBtn">🌱 FÁCIL<br><small>1.5 segundos</small></button>
+                        <button class="difficulty-btn medium-btn" id="mediumBtn" autofocus>⚡ NORMAL<br><small>1.0 segundos</small></button>
+                        <button class="difficulty-btn hard-btn" id="hardBtn">🔥 DIFÍCIL<br><small>0.5 segundos</small></button>
+                    </div>
+                </div>
+
+                <div class="start-buttons">
+                    <button class="start-btn" id="startGameBtn">▶ COMENZAR</button>
+                    <button class="scores-btn" id="showScoresBtn">🏆 MEJORES PUNTUACIONES</button>
+                </div>
+                
+                <div class="instructions">
+                    <p>📋 <strong>CÓMO JUGAR:</strong></p>
+                    <p>🔴 <span style="color: #ff6b6b;">Rojo:</span> +100 pts</p>
+                    <p>🟢 <span style="color: #4ecdc4;">Verde:</span> +200 pts</p>
+                    <p>⚪ <span style="color: #ffd700;">Falso:</span> -300 pts SOLO si le das click</p>
+                    <p>🔥 <span style="color: #ffd700;">Combo:</span> +50% por acierto</p>
+                    <p>⏱️ <span style="color: #4ecdc4;">La luz se apaga sola!</span></p>
+                    <p>✅ Si se apaga = No pasa nada</p>
+                </div>
+            </div>
+
+            <!-- Pantalla de juego principal -->
+            <div class="game-play-screen hidden" id="gamePlayScreen">
+                <!-- Área superior: Puntos, combo, progreso, dificultad -->
+                <div class="top-section">
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <span class="stat-label">⭐ PUNTOS</span>
+                            <span class="stat-value" id="scoreDisplay">0</span>
+                        </div>
+                        <div class="stat-box combo-box">
+                            <span class="stat-label">🔥 COMBO</span>
+                            <span class="stat-value" id="comboDisplay">x1.0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">🎯 ACIERTOS</span>
+                            <span class="stat-value" id="hitsDisplay">0/50</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Indicadores -->
+                    <div class="indicators-row">
+                        <div class="difficulty-indicator" id="difficultyIndicator">
+                            <span id="difficultyText">NORMAL</span>
+                        </div>
+                        <div class="round-indicator">
+                            <span id="roundDisplay">1</span>/50
+                        </div>
+                    </div>
+
+                    <!-- Barra de tiempo -->
+                    <div class="timer-bar-container">
+                        <div class="timer-bar" id="timerBar"></div>
+                    </div>
+                </div>
+
+                <!-- Cuadrícula de botones 5x5 -->
+                <div class="grid-container" id="gridContainer">
+                    <!-- Se generará con JavaScript -->
+                </div>
+
+                <!-- Botón de reinicio rápido -->
+                <button class="reset-fast-btn" id="resetFastBtn">🔄 Reiniciar</button>
+            </div>
+
+            <!-- Pantalla de resultados -->
+            <div class="results-screen hidden" id="resultsScreen">
+                <div class="results-content">
+                    <h2>🎮 ¡JUEGO COMPLETADO!</h2>
+                    
+                    <div class="final-stats">
+                        <div class="stat-row">
+                            <span>Puntuación final:</span>
+                            <span class="highlight" id="finalScore">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Mejor combo:</span>
+                            <span class="highlight" id="finalMaxCombo">x1.0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Aciertos:</span>
+                            <span class="highlight" id="finalHits">0/50</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Precisión:</span>
+                            <span class="highlight" id="finalAccuracy">0%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Dificultad:</span>
+                            <span class="highlight" id="finalDifficulty">NORMAL</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Formulario para guardar puntuación -->
+                    <div class="save-score-form">
+                        <input type="text" id="playerName" placeholder="TU NOMBRE" maxlength="15">
+                        <button class="save-btn" id="saveScoreBtn">💾 GUARDAR PUNTUACIÓN</button>
+                    </div>
+                    
+                    <div class="results-buttons">
+                        <button class="play-again-btn" id="playAgainBtn">▶ JUGAR DE NUEVO</button>
+                        <button class="menu-btn" id="menuBtn">🏠 MENÚ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pantalla de puntuaciones -->
+            <div class="scores-screen hidden" id="scoresScreen">
+                <div class="scores-content">
+                    <h2>🏆 MEJORES PUNTUACIONES</h2>
+                    <div class="scores-list" id="scoresList"></div>
+                    <div class="scores-buttons">
+                        <button class="clear-scores-btn" id="clearScoresBtn">🗑️ BORRAR TODO</button>
+                        <button class="back-from-scores-btn" id="backFromScoresBtn">🔙 VOLVER</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
